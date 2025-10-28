@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brost - Fresh Chicken Delivered to Your Doorstep</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23E31837'/><text x='50' y='70' font-family='Arial' font-size='35' font-weight='bold' fill='white' text-anchor='middle'>B</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <p>🎉 Download the Brost App & Get 20% OFF on your first order!</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="95" fill="#E31837" stroke="#fff" stroke-width="4"/>
+                    <g opacity="0.12" stroke="#fff" fill="none" stroke-width="2">
+                        <ellipse cx="30" cy="35" rx="6" ry="8"/>
+                        <ellipse cx="50" cy="25" rx="5" ry="7"/>
+                        <ellipse cx="170" cy="40" rx="6" ry="8"/>
+                        <ellipse cx="25" cy="150" rx="5" ry="7"/>
+                        <ellipse cx="180" cy="165" rx="6" ry="8"/>
+                        <path d="M 160 55 L 165 70 M 162 62 L 167 62"/>
+                        <path d="M 150 170 L 155 185 M 152 177 L 157 177"/>
+                        <circle cx="40" cy="180" r="4"/>
+                        <circle cx="175" cy="120" r="4"/>
+                    </g>
+                    <g fill="#fff" stroke="#fff" stroke-width="1">
+                        <ellipse cx="100" cy="75" rx="22" ry="28" transform="rotate(-5 100 75)"/>
+                        <ellipse cx="105" cy="50" rx="13" ry="15"/>
+                        <path d="M 102 38 Q 100 32 98 38" fill="#E31837"/>
+                        <path d="M 106 35 Q 105 28 104 35" fill="#E31837"/>
+                        <path d="M 110 38 Q 109 32 108 38" fill="#E31837"/>
+                        <ellipse cx="105" cy="60" rx="4" ry="6" fill="#E31837"/>
+                        <circle cx="108" cy="48" r="2.5" fill="#2c3e50"/>
+                        <path d="M 115 50 L 122 50 L 115 54 Z" fill="#FFD700"/>
+                        <ellipse cx="90" cy="75" rx="12" ry="20" transform="rotate(-30 90 75)" opacity="0.9"/>
+                        <path d="M 85 70 Q 75 75 80 82" stroke-width="2" fill="none"/>
+                        <path d="M 85 75 Q 72 78 77 85" stroke-width="2" fill="none"/>
+                        <path d="M 80 85 Q 68 90 72 100" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 80 80 Q 65 80 68 92" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 82 75 Q 70 72 72 84" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="95" y1="100" x2="95" y2="115" stroke-width="3"/>
+                        <line x1="105" y1="100" x2="105" y2="115" stroke-width="3"/>
+                        <path d="M 90 115 L 95 115 L 100 115" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M 100 115 L 105 115 L 110 115" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <g fill="#fff">
+                        <text x="45" y="155" font-family="'Inter', Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="2">BR</text>
+                        <circle cx="85" cy="145" r="12" fill="none" stroke="#fff" stroke-width="3.5"/>
+                        <ellipse cx="85" cy="145" rx="5" ry="7" fill="#fff" opacity="0.8"/>
+                        <path d="M 82 142 Q 85 138 88 142" stroke="#fff" stroke-width="2" fill="none" opacity="0.6"/>
+                        <text x="97" y="155" font-family="'Inter', Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="2">ST</text>
+                    </g>
+                </svg>
+                <span class="logo-text">Brost</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for chicken, eggs..." class="search-input">
+                <button class="search-btn" onclick="performSearch()">
+                    <span class="icon">🔍</span>
+                </button>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#shop" class="nav-link">Shop</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nearest-store-indicator" id="nearestStoreIndicator">
+                <span class="store-icon">📍</span>
+                <span class="store-name" id="nearestStoreName">Detecting...</span>
+            </div>
+
+            <div class="nav-actions">
+                <button class="profile-btn" onclick="openProfileModal()">
+                    <span class="profile-avatar" id="profileAvatar">👤</span>
+                    <span class="profile-name" id="profileName">Sign In</span>
+                </button>
+                <button class="cart-btn">
+                    <span class="icon">🛒</span>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Categories Hero Section -->
+    <section id="home" class="main-categories-hero">
+        <div class="container">
+            <div class="hero-header">
+                <h1>Shop by Categories</h1>
+                <p>Choose from our fresh selection</p>
+            </div>
+            <div class="main-categories-grid">
+                <div class="main-category-card" onclick="filterByCategory('chicken')">
+                    <div class="main-category-image">
+                        <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&h=400&fit=crop" alt="Fresh Chicken">
+                        <div class="category-overlay">
+                            <h2>Fresh Chicken</h2>
+                            <p>Farm-fresh, premium quality</p>
+                            <button class="explore-btn">Explore Now →</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-category-card" onclick="filterByCategory('eggs')">
+                    <div class="main-category-image">
+                        <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&h=400&fit=crop" alt="Fresh Eggs">
+                        <div class="category-overlay">
+                            <h2>Fresh Eggs</h2>
+                            <p>Organic, farm-fresh eggs</p>
+                            <button class="explore-btn">Explore Now →</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-category-card" onclick="filterByCategory('country')">
+                    <div class="main-category-image">
+                        <img src="https://images.unsplash.com/photo-1518492104633-130d0cc84637?w=600&h=400&fit=crop" alt="Country Chicken">
+                        <div class="category-overlay">
+                            <h2>Country Chicken</h2>
+                            <p>Naturally raised, healthy</p>
+                            <button class="explore-btn">Explore Now →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-modern">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-modern">Bestsellers</h2>
+                <p class="section-subtitle">Most loved products by our customers</p>
+            </div>
+            <div class="products-grid-modern">
+                <!-- Products will be loaded dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero-modern">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Fresh Chicken,<br>Delivered in Minutes</h1>
+                <p>Farm-fresh chicken cuts delivered to your doorstep. Premium quality, hygienic processing, and timely delivery guaranteed.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Order Now</button>
+                    <button class="btn-secondary">Download App</button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-badge">
+                        <span class="badge-icon">✓</span>
+                        <span>100% Fresh</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span class="badge-icon">✓</span>
+                        <span>Free Delivery</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span class="badge-icon">✓</span>
+                        <span>Custom Cuts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-card">
+                    <div class="product-badge">Premium Quality</div>
+                    <div class="chicken-illustration">🍗</div>
+                    <p class="image-caption">Fresh Daily</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-modern">Shop by Category</h2>
+                <p class="section-subtitle">Choose from our wide range of fresh chicken products</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=300&h=200&fit=crop" alt="Fresh Chicken" class="category-img">
+                    </div>
+                    <h3>Fresh Chicken</h3>
+                    <p>Farm-fresh whole chicken</p>
+                    <button class="category-btn">Shop Now →</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&h=200&fit=crop" alt="Chicken Breast" class="category-img">
+                    </div>
+                    <h3>Chicken Breast</h3>
+                    <p>Boneless, skinless breast</p>
+                    <button class="category-btn">Shop Now →</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=300&h=200&fit=crop" alt="Chicken Legs" class="category-img">
+                    </div>
+                    <h3>Chicken Legs</h3>
+                    <p>Juicy drumsticks & thighs</p>
+                    <button class="category-btn">Shop Now →</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=300&h=200&fit=crop" alt="Chicken Mince" class="category-img">
+                    </div>
+                    <h3>Chicken Mince</h3>
+                    <p>Fresh minced chicken</p>
+                    <button class="category-btn">Shop Now →</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1588347818036-5a5f38e89666?w=300&h=200&fit=crop" alt="Curry Cut" class="category-img">
+                    </div>
+                    <h3>Curry Cut</h3>
+                    <p>Ready for cooking</p>
+                    <button class="category-btn">Shop Now →</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=300&h=200&fit=crop" alt="Chicken Wings" class="category-img">
+                    </div>
+                    <h3>Chicken Wings</h3>
+                    <p>Perfect for grilling</p>
+                    <button class="category-btn">Shop Now →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Stores Section -->
+    <section id="shop" class="stores-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-modern">Our Stores</h2>
+                <p class="section-subtitle">Visit us at any of our convenient locations across the city</p>
+            </div>
+            <div class="stores-grid">
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Nallakunta</h3>
+                    <p class="store-address">📍 Nallakunta, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Ramnagar-1</h3>
+                    <p class="store-address">📍 Ramnagar, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Gandhi Nagar</h3>
+                    <p class="store-address">📍 Gandhi Nagar, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Kavadiguda</h3>
+                    <p class="store-address">📍 Kavadiguda, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Kachiguda</h3>
+                    <p class="store-address">📍 Kachiguda, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Ashok Nagar</h3>
+                    <p class="store-address">📍 Ashok Nagar, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Tarnaka</h3>
+                    <p class="store-address">📍 Tarnaka, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+                <div class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <h3>Brost Warasiguda</h3>
+                    <p class="store-address">📍 Warasiguda, Hyderabad</p>
+                    <p class="store-contact">📞 +91 9168368240</p>
+                    <button class="store-directions-btn">Get Directions</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-modern">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card-modern">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Free Delivery</h3>
+                    <p>Free delivery on orders above</p>
+                </div>
+                <div class="feature-card-modern">
+                    <div class="feature-icon">💯</div>
+                    <h3>100% Fresh</h3>
+                    <p>Never frozen, always fresh</p>
+                    
+                </div>
+                <div class="feature-card-modern">
+                    <div class="feature-icon">✂️</div>
+                    <h3>Custom Cuts</h3>
+                    <p>Cut as per your preference</p>
+                </div>
+                <div class="feature-card-modern">
+                    <div class="feature-icon">🪺</div>
+                    <h3> Variety of Eggs</h3>
+                    <p>Omega , Brown, White Eggs</p> 
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- App Download Section -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-text">
+                    <h2>Download Brost App</h2>
+                    <p>Get exclusive deals, track orders, and shop easily on the go</p>
+                    <div class="app-buttons">
+                        <button class="store-btn">
+                            <span class="store-icon">📱</span>
+                            <div>
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </div>
+                        </button>
+                        <button class="store-btn">
+                            <span class="store-icon">▶️</span>
+                            <div>
+                                <small>Get it on</small>
+                                <strong>Google Play</strong>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <div class="phone-mockup">📱</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-modern">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-modern">Get in Touch</h2>
+                <p class="section-subtitle">Have questions? We're here to help</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <div class="info-icon">👤</div>
+                    <h4>Contact Person</h4>
+                    <p>Pole Prathyush</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="info-icon">📞</div>
+                    <h4>Phone</h4>
+                    <p>+91 9168368240</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="info-icon">📧</div>
+                    <h4>Email</h4>
+                    <p>Brostnetworks@gmail.com</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="info-icon">⏰</div>
+                    <h4>Working Hours</h4>
+                    <p>Mon-Sun: 6AM - 9PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <svg class="logo-svg-footer" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="95" fill="#E31837"/>
+                            <g fill="#fff">
+                                <ellipse cx="100" cy="75" rx="22" ry="28" transform="rotate(-5 100 75)"/>
+                                <ellipse cx="105" cy="50" rx="13" ry="15"/>
+                                <text x="45" y="155" font-family="Arial" font-size="28" font-weight="900">BR</text>
+                                <circle cx="85" cy="145" r="12" fill="none" stroke="#fff" stroke-width="3.5"/>
+                                <text x="97" y="155" font-family="Arial" font-size="28" font-weight="900">ST</text>
+                            </g>
+                        </svg>
+                        <h3>Brost</h3>
+                    </div>
+                    <p class="footer-desc">Fresh chicken delivered to your doorstep. Quality you can trust.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Stores</h4>
+                    <ul class="footer-links">
+                        <li><a href="#shop">Nallakunta</a></li>
+                        <li><a href="#shop">Ramnagar-1</a></li>
+                        <li><a href="#shop">Gandhi Nagar</a></li>
+                        <li><a href="#shop">Kavadiguda</a></li>
+                        <li><a href="#shop">Kachiguda</a></li>
+                        <li><a href="#shop">More Locations...</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li>📞 +91 9168368240</li>
+                        <li>📧 Brostnetworks@gmail.com</li>
+                        <li>⏰ Mon-Sun: 6AM-9PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Brost. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
